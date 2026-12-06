@@ -3,225 +3,114 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Progresse – Séances, points et suivi</title>
-<meta name="description" content="Une séance d’entraînement chronométrée adaptée à ton niveau, un journal de progression et un plan sur 4 semaines pour t’améliorer sur Fortnite.">
+<title>Ma routine Fortnite – Solo build, 1v1, Ranked</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#07130f;--pn:#0f2219;--ln:#1f4a37;--tx:#eefcf5;--mu:#9fc7b4;--ac:#3dffa0;--wa:#ffd23f;box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0e0722;--pn:#1a0f3c;--ln:#35236b;--tx:#f4f0ff;--mu:#b3a7dc;--ac:#ffe14a;--ok:#5dff9a;--ko:#ff6b6b;box-sizing:border-box}
 *,*::before,*::after{box-sizing:inherit}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--tx);font:400 17px/1.6 Barlow,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px)}
-h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.1;margin:0}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--wa);outline-offset:2px}
-.w{max-width:1000px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:5;background:rgba(7,19,15,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln);padding-top:env(safe-area-inset-top,0px)}
-header .w{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
-.logo{font:400 24px Anton,Impact,sans-serif;color:var(--tx);text-decoration:none}.logo b{color:var(--ac);font-weight:400}
-nav a{color:var(--mu);text-decoration:none;font-weight:600;margin-left:14px;font-size:15px}nav a:hover{color:var(--tx)}
-.hero{padding:56px 0 20px}
-.hero h1{font-size:clamp(44px,9vw,88px);margin-bottom:14px}.hero h1 span{color:var(--ac)}
-.hero p{max-width:58ch;color:var(--mu);font-size:19px;margin:0 0 22px}
-.btn{display:inline-block;font:400 19px/1 Anton,Impact,sans-serif;background:var(--ac);color:#05150d;text-decoration:none;border:0;border-radius:10px;padding:13px 18px;cursor:pointer}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 17px/1.6 Barlow,system-ui,sans-serif;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.w{max-width:720px;margin:0 auto;padding:20px}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;margin:0;line-height:1.1}
+h1{font-size:clamp(38px,9vw,64px)}h1 span{color:var(--ac)}
+h2{font-size:24px;color:var(--ac);margin-bottom:8px}
+.mu{color:var(--mu)}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:16px;margin-top:14px}
+.btn{font:400 19px/1 Anton,Impact,sans-serif;background:var(--ac);color:#1b1200;border:0;border-radius:10px;padding:13px 18px;cursor:pointer}
 .btn.alt{background:transparent;color:var(--tx);border:1px solid var(--ln)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-section{padding:30px 0}
-section>.w>h2{font-size:clamp(28px,5vw,42px);color:var(--ac);margin-bottom:6px}
-.lead{color:var(--mu);max-width:66ch;margin:0 0 20px}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:16px}
-.card h3{font-size:22px;margin-bottom:6px}.card p{margin:0;color:var(--mu)}
-label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px;color:var(--mu)}
-select,input,textarea{font:inherit;color:var(--tx);background:#07130f;border:1px solid var(--ln);border-radius:8px;padding:10px;width:100%}
-.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:16px}
-.timer{text-align:center}
-.clock{font:400 clamp(64px,16vw,120px)/1 Anton,Impact,sans-serif;color:var(--ac);margin:6px 0}
-.cur{font:400 26px Anton,Impact,sans-serif}.curd{color:var(--mu);margin:4px 0 14px;min-height:3em}
+.btn.w2{background:var(--ok);color:#052}.btn.l2{background:var(--ko);color:#2a0505}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-ol.steps{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px;text-align:left}
-ol.steps li{background:#07130f;border:1px solid var(--ln);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;gap:10px}
-ol.steps li.on{border-color:var(--ac)}ol.steps li.done{opacity:.55;text-decoration:line-through}
-.bar{height:8px;background:#07130f;border-radius:4px;overflow:hidden;margin-top:14px}.bar i{display:block;height:100%;background:var(--ac);width:0}
-.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-bottom:16px}
-.stats div{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:12px;text-align:center}
-.stats b{display:block;font:400 32px Anton,Impact,sans-serif;color:var(--ac)}.stats span{color:var(--mu);font-size:14px}
-.chk label{flex-direction:row;align-items:center;gap:10px;font-size:16px;color:var(--tx);padding:6px 0}
-.chk input{width:22px;height:22px;accent-color:#3dffa0}
-.log{display:grid;gap:8px;margin-top:14px}
-.log div{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:10px 14px}
-.log small{color:var(--mu)}
-details{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:12px 16px;margin-bottom:10px}
-summary{cursor:pointer;font-weight:600}details ul{color:var(--mu);margin:8px 0 0;padding-left:20px}
-.wk{border-top:4px solid var(--ac)}.wk small{color:var(--wa);font-weight:600}
-.note{border-left:4px solid var(--wa);background:var(--pn);border-radius:0 12px 12px 0;padding:12px 16px;color:var(--mu);margin-top:16px}
-footer{border-top:1px solid var(--ln);color:var(--mu);font-size:14px;text-align:center;padding:24px 20px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
-.prof{border-color:var(--ac)}.prof small{color:var(--mu)}
-.prof .pn{font:400 34px Anton,Impact,sans-serif;color:var(--ac);margin-top:10px}
-.pp{margin-top:6px}.pp b{font:400 42px Anton,Impact,sans-serif;color:var(--ac)}
-.rules{margin:8px 0 0;padding-left:20px;color:var(--mu)}.rules b{color:var(--tx)}
+.timer{text-align:center}
+.cur{font:400 28px Anton,Impact,sans-serif}.curd{color:var(--mu);min-height:3.2em;margin:4px 0}
+.clock{font:400 clamp(70px,20vw,130px)/1 Anton,Impact,sans-serif;color:var(--ac);margin:6px 0 12px}
+.bar{height:8px;background:#0e0722;border-radius:4px;overflow:hidden;margin:14px 0 0}.bar i{display:block;height:100%;width:0;background:var(--ac)}
+ol{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px;text-align:left}
+ol li{background:#0e0722;border:1px solid var(--ln);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;gap:10px}
+ol li.on{border-color:var(--ac)}ol li.done{opacity:.55;text-decoration:line-through}
+.set{display:flex;gap:12px;flex-wrap:wrap}.set label{flex:1;min-width:140px;display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px;color:var(--mu)}
+input{font:inherit;color:var(--tx);background:#0e0722;border:1px solid var(--ln);border-radius:8px;padding:10px;width:100%}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin:12px 0}
+.stats div{background:#0e0722;border:1px solid var(--ln);border-radius:10px;padding:10px;text-align:center}
+.stats b{display:block;font:400 30px Anton,Impact,sans-serif;color:var(--ac)}.stats span{font-size:13px;color:var(--mu)}
+.warn{border-left:4px solid var(--ko);background:#0e0722;padding:10px 14px;border-radius:0 10px 10px 0;margin-top:10px}
+.hist div{border-top:1px solid var(--ln);padding:8px 0}.hist div:first-child{border-top:0}
 </style>
 </head>
 <body>
-<header><div class="w"><a class="logo" href="#top">PRO<b>GRESSE</b></a>
-<nav aria-label="Menu principal"><a href="#seance">Séance</a><a href="#suivi">Suivi</a><a href="#points">Points</a><a href="#revue">Revue</a><a href="#plan">Plan 4 semaines</a><a href="#conseils">Conseils</a></nav></div></header>
+<div class="w">
+<h1>MA ROUTINE <span>FORTNITE</span></h1>
+<p class="mu">5 min de solo build, 30 min de 1v1 build fight, puis ranked. Lance le chrono et suis les étapes.</p>
 
-<main id="top">
-<div class="w hero"><h1>Joue moins au hasard, <span>progresse vraiment.</span></h1>
-<p>Une séance chronométrée adaptée à ton niveau, un journal pour mesurer ta progression et un plan sur 4 semaines. Tout reste sur ton appareil.</p>
-<a class="btn" href="#seance">Lancer ma séance</a></div>
-
-<section id="seance"><div class="w"><h2>Ma séance du jour</h2>
-<p class="lead">Choisis ton niveau et ce que tu veux travailler. La séance change chaque jour pour ne pas t’ennuyer.</p>
-<div class="row">
-<label>Niveau<select id="lvl"><option value="debutant">Débutant (25 min)</option><option value="inter">Intermédiaire (35 min)</option><option value="avance">Avancé (50 min)</option></select></label>
-<label>À travailler<select id="focus"><option value="visee">La visée</option><option value="build">La construction et les déplacements</option><option value="sense">La lecture de jeu</option><option value="mental">Le mental et la régularité</option></select></label>
-</div>
 <div class="card timer" aria-live="polite">
 <div class="cur" id="cur">Prêt ?</div><div class="curd" id="curd"></div>
 <div class="clock" id="clock" role="timer">00:00</div>
-<div class="btns"><button class="btn" id="go" type="button">Démarrer</button><button class="btn alt" id="skip" type="button">Étape suivante</button><button class="btn alt" id="rst" type="button">Recommencer</button></div>
+<div class="btns"><button class="btn" id="go" type="button">Démarrer</button><button class="btn alt" id="skip" type="button">Étape suivante</button><button class="btn alt" id="rst" type="button">Recommencer la routine</button></div>
 <div class="bar" aria-hidden="true"><i id="pb"></i></div>
-<ol class="steps" id="steps"></ol>
+<ol id="steps"></ol>
 </div>
-<div class="card chk" style="margin-top:14px"><h3>Avant de jouer</h3><div id="pre"></div></div>
-</div></section>
 
-<section id="suivi"><div class="w"><h2>Mon suivi</h2>
-<p class="lead">Note chaque séance. Voir ta régularité motive plus que n’importe quel conseil.</p>
-<div class="stats"><div><b id="s1">0</b><span>séances</span></div><div><b id="s2">0</b><span>minutes</span></div><div><b id="s3">0</b><span>jours d’affilée</span></div><div><b id="s4">–</b><span>ressenti moyen /5</span></div><div><b id="s5">0</b><span>points</span></div></div>
-<div class="card"><h3>Ajouter une séance</h3>
-<div class="row" style="margin-top:10px">
-<label>Date<input type="date" id="ld"></label>
-<label>Durée (minutes)<input type="number" id="lm" min="1" max="600" value="30" inputmode="numeric"></label>
-<label>Ressenti<select id="ls"><option value="1">1 – difficile</option><option value="2">2</option><option value="3" selected>3 – correct</option><option value="4">4</option><option value="5">5 – super</option></select></label>
+<div class="card" id="rk" hidden><h2>Ranked</h2>
+<p class="mu" style="margin:0">Note chaque partie pour suivre ta série.</p>
+<div class="stats"><div><b id="n1">0</b><span>parties</span></div><div><b id="n2">0</b><span>victoires</span></div><div><b id="n3">0</b><span>défaites</span></div><div><b id="n4">0</b><span>défaites d’affilée</span></div></div>
+<div class="btns"><button class="btn w2" id="win" type="button">Victoire</button><button class="btn l2" id="los" type="button">Défaite</button><button class="btn alt" id="und" type="button">Annuler la dernière</button></div>
+<div class="warn" id="tilt" hidden>3 défaites d’affilée : fais une pause de 5 minutes avant de relancer une partie.</div>
+<div class="btns" style="margin-top:16px"><button class="btn" id="end" type="button">Terminer la routine</button><button class="btn alt" id="rst2" type="button">Recommencer la routine</button></div>
 </div>
-<p class="lead" style="margin:4px 0 8px">Tes résultats en partie (facultatif, mais ils rapportent des points) :</p>
-<div class="row">
-<label>Parties jouées<input type="number" id="lg" min="0" max="999" value="0" inputmode="numeric"></label>
-<label>Victoires<input type="number" id="lw" min="0" max="999" value="0" inputmode="numeric"></label>
-<label>Top 10<input type="number" id="lt" min="0" max="999" value="0" inputmode="numeric"></label>
-<label>Éliminations<input type="number" id="lk" min="0" max="999" value="0" inputmode="numeric"></label>
+
+<div class="card"><h2>Réglages</h2>
+<div class="set"><label>Solo build (minutes)<input id="s1" type="number" min="1" max="120" inputmode="numeric"></label><label>1v1 build fight (minutes)<input id="s2" type="number" min="1" max="180" inputmode="numeric"></label></div>
 </div>
-<label>Ce que j’ai appris (200 caractères max)<textarea id="ln" rows="2" maxlength="200"></textarea></label>
-<p style="margin:12px 0 0"><button class="btn" id="save" type="button">Enregistrer</button> <button class="btn alt" id="clr" type="button">Tout effacer</button></p>
-<p id="msg" class="lead" style="margin:10px 0 0"></p></div>
-<div class="log" id="log"></div></div></section>
 
-<section id="points"><div class="w"><h2>Mes points</h2>
-<p class="lead">Chaque séance et chaque résultat rapportent des points. Ils mesurent ta progression et ne baissent jamais.</p>
-<div class="grid">
-<div class="card prof"><small>Mon profil</small>
-<label>Pseudo<input id="pname" maxlength="20" placeholder="Ton pseudo"></label>
-<div class="pp"><b id="ptot">0</b> points</div></div>
-<div class="card"><h3>Comment gagner des points</h3><ul class="rules">
-<li><b>Durée :</b> 1 point par tranche de 5 minutes (10 max)</li>
-<li><b>Ressenti de 4 ou 5 :</b> 3 points</li>
-<li><b>Une note “ce que j’ai appris” :</b> 2 points</li>
-<li><b>Parties jouées :</b> 1 point chacune (10 max)</li>
-<li><b>Victoires :</b> 25 points chacune</li>
-<li><b>Top 10 :</b> 5 points chacun</li>
-<li><b>Éliminations :</b> 2 points chacune (15 comptées max)</li>
-<li><b>Séance complète au chronomètre :</b> 10 points</li>
-<li><b>Jours d’affilée :</b> 5 points à partir de 3 jours, 15 à partir de 7</li>
-</ul><p style="margin:8px 0 0;color:var(--mu)">Seules 3 séances par jour rapportent des points.</p></div>
+<div class="card"><h2>Historique</h2><div class="hist" id="hist"><span class="mu">Aucune routine terminée.</span></div>
+<p style="margin:10px 0 0"><button class="btn alt" id="clr" type="button">Effacer l’historique</button></p></div>
+<p class="mu" style="font-size:14px;text-align:center;margin-top:20px">Site indépendant, non affilié à Epic Games, Inc. Données enregistrées uniquement dans ton navigateur.</p>
 </div>
-</div></section>
-
-<section id="revue"><div class="w"><h2>Revue de partie</h2>
-<p class="lead">Après une défaite, 2 minutes de réflexion valent plus qu’une nouvelle partie lancée sans réfléchir. Réponds à ces questions.</p>
-<div class="grid">
-<div class="card"><h3>La mort</h3><p>Où et quand suis-je mort ? Étais-je à découvert ? Avais-je assez de soins et de munitions ?</p></div>
-<div class="card"><h3>Le choix</h3><p>Ai-je pris ce combat volontairement ? Que se serait-il passé si j’avais évité le combat ou changé de position ?</p></div>
-<div class="card"><h3>La préparation</h3><p>Avais-je repéré la zone de tempête, les sons et la hauteur avant d’engager ?</p></div>
-<div class="card"><h3>Le geste</h3><p>Quel geste a raté : visée, déplacement, construction, soin ? Choisis-en un seul pour la prochaine séance.</p></div>
-</div></div></section>
-
-<section id="plan"><div class="w"><h2>Plan sur 4 semaines</h2>
-<p class="lead">Quatre séances par semaine, une à deux semaines par thème. Adapte la durée à ton niveau.</p>
-<div class="grid">
-<div class="card wk"><small>Semaine 1</small><h3>Les bases</h3><p>Réglages de commandes et de sensibilité, échauffement fixe, un seul objectif par séance.</p></div>
-<div class="card wk"><small>Semaine 2</small><h3>La visée</h3><p>Cibles fixes puis mobiles, avec de courtes séries. Mesure ton score en Créatif.</p></div>
-<div class="card wk"><small>Semaine 3</small><h3>Déplacements et construction</h3><p>Placement, hauteur, couverture. Vitesse après précision, jamais l’inverse.</p></div>
-<div class="card wk"><small>Semaine 4</small><h3>Lecture de jeu</h3><p>Choix de zone, rotations, gestion des combats. Analyse 3 parties avec la revue.</p></div>
-</div></div></section>
-
-<section id="conseils"><div class="w"><h2>Conseils pour progresser</h2>
-<details><summary>Comment régler sa sensibilité ?</summary><ul><li>Commence par une valeur que tu maîtrises sans forcer.</li><li>Change-la par petits pas, puis garde-la au moins une semaine avant de juger.</li><li>Changer de réglages tous les jours empêche de construire des réflexes.</li></ul></details>
-<details><summary>Quelle est la bonne durée d’entraînement ?</summary><ul><li>Une séance courte et concentrée vaut mieux qu’une longue séance fatiguée.</li><li>Fais une pause de quelques minutes toutes les heures.</li><li>La régularité (4 séances par semaine) compte plus que la durée.</li></ul></details>
-<details><summary>Comment éviter de stagner ?</summary><ul><li>Travaille un seul point à la fois.</li><li>Note ce que tu apprends dans le journal.</li><li>Regarde tes propres parties plutôt que seulement celles des autres.</li></ul></details>
-<details><summary>Prendre soin de soi</summary><ul><li>Dors suffisamment : c’est là que les gestes se fixent.</li><li>Bois de l’eau, étire tes poignets et tes épaules.</li><li>Arrête-toi quand l’énervement prend le dessus.</li></ul></details>
-<p class="note">Ce site donne des repères généraux. Les réglages et les exercices s’adaptent à chaque joueur : teste, observe, ajuste.</p>
-</div></section>
-</main>
-
-<footer>Site indépendant, non affilié à Epic Games, Inc. Fortnite est une marque d’Epic Games. Tes données (séances, niveau) sont enregistrées uniquement dans ton navigateur.</footer>
-
 <script>
 var $=function(i){return document.getElementById(i)};
-var S={lvl:'debutant',focus:'visee',log:[],pre:{d:'',i:[]},eq:{},name:'',done:'',goal:3};
-try{var o=JSON.parse(localStorage.getItem('prog1')||'null');if(o)S=Object.assign(S,o)}catch(e){}
-function save(){try{localStorage.setItem('prog1',JSON.stringify(S))}catch(e){}}
+var R={s1:5,s2:30,hist:[]};
+try{var o=JSON.parse(localStorage.getItem('routine1')||'null');if(o)R=Object.assign(R,o)}catch(e){}
+function save(){try{localStorage.setItem('routine1',JSON.stringify(R))}catch(e){}}
 function p2(n){return(n<10?'0':'')+n}
-function today(){var d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
-var DR={
-visee:[['Cibles fixes','Tire sur des cibles fixes de différentes distances et vise la tête. Reste calme, une cible à la fois.'],['Suivi de cible','Suis une cible mobile avec ton viseur sans la perdre, en tirant par petites rafales.'],['Changement de cible','Passe d’une cible à l’autre le plus précisément possible, sans courir après la vitesse.'],['1 contre 1 de visée','Fais des duels courts en insistant sur la précision plutôt que sur la vitesse.']],
-build:[['Montée et couverture','Construis une montée simple, puis une couverture, en gardant des gestes réguliers.'],['Placement','Pose des pièces au bon endroit avant de chercher à aller vite.'],['Déplacement sous pression','Enchaîne course, glissade et saut en changeant de direction toutes les secondes.'],['Édition en sécurité','Modifie des murs et des sols dans un espace calme, en augmentant la vitesse peu à peu.']],
-sense:[['Choix de la zone','Avant de sauter, choisis ta zone d’atterrissage et note pourquoi.'],['Lecture de la tempête','À chaque phase, désigne la zone suivante avant que le cercle ne bouge.'],['Position et hauteur','Cherche une position haute ou couverte avant chaque combat.'],['Écoute','Joue avec le son et nomme à voix haute ce que tu entends (pas, tirs, coffres).']],
-mental:[['Respiration','Cinq respirations lentes avant chaque partie pour partir calme.'],['Un objectif par partie','Choisis un seul objectif (soigner à l’abri, ne pas courir à découvert) et tiens-le.'],['Gestion de l’énervement','Après une défaite, attends 30 secondes et note une chose à corriger.'],['Régularité','Fixe un horaire d’entraînement et tiens-le trois jours de suite.']]};
-var MIN={debutant:25,inter:35,avance:50},NB={debutant:2,inter:2,avance:3};
-function doy(){var d=new Date(),s=new Date(d.getFullYear(),0,0);return Math.floor((d-s)/864e5)}
-function plan(){var tot=MIN[S.lvl],rest=tot-10,dr=Math.ceil(rest*.55),game=rest-dr,n=NB[S.lvl],list=DR[S.focus],st=[];
-st.push({t:'Échauffement',m:5,d:'Étire poignets et épaules, puis fais quelques mouvements et tirs libres pour te réveiller.'});
-var each=Math.floor(dr/n),left=dr-each*n;
-for(var i=0;i<n;i++){var e=list[(doy()+i)%list.length];st.push({t:e[0],m:each+(i===n-1?left:0),d:e[1]})}
-st.push({t:'Parties',m:game,d:'Joue avec un seul objectif en tête, celui de ta séance.'});
-st.push({t:'Revue',m:5,d:'Note dans le journal une chose réussie et une chose à corriger.'});return st}
-var ST=[],idx=0,rem=0,run=null,total=0,elapsed=0;
 function fmt(s){return p2(Math.floor(s/60))+':'+p2(s%60)}
-function render(){var el=$('steps');el.textContent='';ST.forEach(function(s,i){var li=document.createElement('li');li.className=i<idx?'done':i===idx?'on':'';var a=document.createElement('span');a.textContent=s.t;var b=document.createElement('span');b.textContent=s.m+' min';li.appendChild(a);li.appendChild(b);el.appendChild(li)});
-if(idx<ST.length){$('cur').textContent=ST[idx].t;$('curd').textContent=ST[idx].d;$('clock').textContent=fmt(rem)}else{$('cur').textContent='Séance terminée';$('curd').textContent='Bravo ! Note-la dans ton suivi.';$('clock').textContent='00:00'}
-$('pb').style.width=(total?Math.min(100,elapsed/total*100):0)+'%'}
-function reset(){stop();ST=plan();idx=0;rem=ST[0].m*60;total=ST.reduce(function(a,s){return a+s.m*60},0);elapsed=0;$('go').textContent='Démarrer';render()}
-function stop(){if(run){clearInterval(run);run=null}}
-function next(){idx++;if(idx>=ST.length){stop();$('go').textContent='Démarrer';$('lm').value=Math.round(total/60);S.done=today();save();document.title='Séance terminée';render();return}rem=ST[idx].m*60;render()}
-function tick(){rem--;elapsed++;if(rem<=0){next();return}$('clock').textContent=fmt(rem);document.title=fmt(rem)+' – '+ST[idx].t;$('pb').style.width=Math.min(100,elapsed/total*100)+'%'}
-$('go').addEventListener('click',function(){if(idx>=ST.length){reset();return}if(run){stop();$('go').textContent='Reprendre'}else{run=setInterval(tick,1000);$('go').textContent='Pause'}});
-$('skip').addEventListener('click',function(){if(idx<ST.length){elapsed+=rem;next()}});
-$('rst').addEventListener('click',reset);
-$('lvl').value=S.lvl;$('focus').value=S.focus;
-$('lvl').addEventListener('change',function(){S.lvl=this.value;save();reset()});
-$('focus').addEventListener('change',function(){S.focus=this.value;save();reset()});
-var PRE=['Je suis hydraté et installé confortablement','Mes commandes et ma sensibilité sont prêts','Je me suis échauffé les mains et les poignets','J’ai choisi un seul objectif pour cette séance','Les notifications sont coupées'];
-if(S.pre.d!==today())S.pre={d:today(),i:[]};
-PRE.forEach(function(t,i){var l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=!!S.pre.i[i];c.addEventListener('change',function(){S.pre.i[i]=c.checked;save()});l.appendChild(c);l.appendChild(document.createTextNode(t));$('pre').appendChild(l)});
-$('ld').value=today();
-function key(dt){return dt.getFullYear()+'-'+p2(dt.getMonth()+1)+'-'+p2(dt.getDate())}
-function streak(L){var days={};L.forEach(function(x){days[x.d]=1});var d=new Date(),k=0;if(!days[key(d)])d.setDate(d.getDate()-1);while(days[key(d)]){k++;d.setDate(d.getDate()-1)}return k}
-function pts(){return S.log.reduce(function(a,x){return a+(x.p||0)},0)}
-function iv(id){var v=parseInt($(id).value,10);return isNaN(v)||v<0?0:Math.min(v,999)}
-function profile(){$('ptot').textContent=pts();if($('pname')!==document.activeElement)$('pname').value=S.name||''}
-$('pname').addEventListener('input',function(){S.name=this.value.trim().slice(0,20);save();profile()});
-function stats(){var L=S.log,n=L.length,m=0,sc=0;L.forEach(function(x){m+=x.m;sc+=x.s});
-$('s1').textContent=n;$('s2').textContent=m;$('s3').textContent=streak(L);$('s4').textContent=n?(sc/n).toFixed(1).replace('.',','):'–';$('s5').textContent=pts();
-var el=$('log');el.textContent='';L.slice().sort(function(a,b){return a.d<b.d?1:-1}).slice(0,10).forEach(function(x){var dv=document.createElement('div'),b=document.createElement('b');
-b.textContent=x.d+' · '+x.m+' min · ressenti '+x.s+'/5'+(x.p?' · +'+x.p+' pts':'');dv.appendChild(b);
-if(x.g){var r=document.createElement('small');r.style.display='block';r.textContent=x.g+' parties, '+x.w+' victoires, '+x.t+' top 10, '+x.k+' éliminations';dv.appendChild(r)}
-if(x.n){var sm=document.createElement('small');sm.style.display='block';sm.textContent=x.n;dv.appendChild(sm)}el.appendChild(dv)});profile()}
-$('save').addEventListener('click',function(){var m=parseInt($('lm').value,10),d=$('ld').value;
-if(!d||isNaN(m)||m<1){$('msg').textContent='Indique une date et une durée valide.';return}
-var g=iv('lg'),w=iv('lw'),t=iv('lt'),k=iv('lk');
-if(w>g||t>g||(g===0&&k>0)){$('msg').textContent='Vérifie tes résultats : victoires et top 10 ne peuvent pas dépasser le nombre de parties, et les éliminations demandent au moins une partie.';return}
-var sc=parseInt($('ls').value,10),note=$('ln').value.trim().slice(0,200),m2=Math.min(m,600);
-var parts=[],P=0;function add(l,v){if(v>0){parts.push(l+' +'+v);P+=v}}
-var sameDay=S.log.filter(function(x){return x.d===d}).length,capped=sameDay>=3;
-if(!capped){add('durée',Math.min(Math.floor(m2/5),10));if(sc>=4)add('ressenti',3);if(note)add('réflexion',2);add('parties',Math.min(g,10));add('victoires',w*25);add('top 10',t*5);add('éliminations',Math.min(k,15)*2);
-if(S.done===d){add('séance complète',10);S.done=''}
-var e={d:d,m:m2,s:sc,n:note,g:g,w:w,t:t,k:k,p:0};var st=streak(S.log.concat([e]));add('série',st>=7?15:st>=3?5:0)}
-S.log.push({d:d,m:m2,s:sc,n:note,g:g,w:w,t:t,k:k,p:P});save();
-['lg','lw','lt','lk'].forEach(function(i){$(i).value=0});$('ln').value='';
-$('msg').textContent=capped?'Séance enregistrée, mais seules 3 séances par jour rapportent des points.':'Séance enregistrée : +'+P+' points ('+parts.join(', ')+').';stats()});
-$('clr').addEventListener('click',function(){if($('clr').dataset.sure==='1'){S.log=[];save();stats();$('msg').textContent='Journal effacé.';$('clr').textContent='Tout effacer';$('clr').dataset.sure='0'}else{$('clr').dataset.sure='1';$('clr').textContent='Confirmer l’effacement';$('msg').textContent='Clique encore pour effacer tout le journal.'}});
-reset();stats();
+function today(){var d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+var T=[
+['Solo build','Montées, rampes, couvertures et éditions. Va doucement : la précision avant la vitesse.'],
+['1v1 build fight','Enchaîne des duels de construction. Après chaque duel, note ce qui a marché et ce qui a raté.'],
+['Ranked','Lance tes parties classées. Note chaque résultat et fais une pause si l’énervement monte.']];
+var idx=0,rem=0,up=0,base=0,run=false,endAt=0,startAt=0,iv=null,res=[],done=false;
+function dur(i){return i===0?R.s1*60:i===1?R.s2*60:0}
+function total(){return dur(0)+dur(1)}
+function render(){var el=$('steps');el.textContent='';
+T.forEach(function(t,i){var li=document.createElement('li');li.className=i<idx?'done':i===idx&&!done?'on':'';
+var a=document.createElement('span'),b=document.createElement('span');a.textContent=t[0];b.textContent=i<2?(i===0?R.s1:R.s2)+' min':'libre';li.appendChild(a);li.appendChild(b);el.appendChild(li)});
+if(done){$('cur').textContent='Routine terminée';$('curd').textContent='Bravo ! Ta routine est enregistrée dans l’historique.';$('clock').textContent='00:00'}
+else{$('cur').textContent=T[idx][0];$('curd').textContent=T[idx][1];$('clock').textContent=fmt(idx<2?rem:up)}
+$('rk').hidden=!(idx===2&&!done);bar();stats()}
+function bar(){var w=0;if(idx<2){var d=dur(idx);w=d?(d-rem)/d*100:0}else w=idx>2||done?100:0;$('pb').style.width=Math.max(0,Math.min(100,w))+'%'}
+function beep(n){try{var C=window.AudioContext||window.webkitAudioContext,c=new C(),t=c.currentTime;for(var i=0;i<n;i++){var o=c.createOscillator(),g=c.createGain();o.frequency.value=i?880:660;g.gain.setValueAtTime(.15,t+i*.25);g.gain.exponentialRampToValueAtTime(.001,t+i*.25+.2);o.connect(g);g.connect(c.destination);o.start(t+i*.25);o.stop(t+i*.25+.22)}setTimeout(function(){c.close()},1200)}catch(e){}}
+function stop(){if(iv){clearInterval(iv);iv=null}run=false}
+function begin(){run=true;if(idx<2)endAt=Date.now()+rem*1000;else{startAt=Date.now();base=up}iv=setInterval(tick,250);$('go').textContent='Pause'}
+function tick(){if(idx<2){rem=Math.max(0,Math.round((endAt-Date.now())/1000));if(rem<=0){next(true);return}}else{up=base+Math.floor((Date.now()-startAt)/1000)}
+$('clock').textContent=fmt(idx<2?rem:up);document.title=fmt(idx<2?rem:up)+' – '+T[idx][0];bar()}
+function next(auto){stop();idx++;if(idx<2){rem=dur(idx)}else{up=0;base=0}beep(auto?2:1);$('go').textContent='Démarrer';render();if(auto&&idx<=2)begin()}
+function reset(){stop();idx=0;done=false;rem=dur(0);up=0;base=0;res=[];document.title='Ma routine Fortnite';$('go').textContent='Démarrer';render()}
+$('go').addEventListener('click',function(){if(done){reset();return}if(run){stop();$('go').textContent='Reprendre'}else begin()});
+$('skip').addEventListener('click',function(){if(done||idx>=2)return;next(false)});
+function again(){if(!done&&(run||idx>0||res.length>0||up>0)&&!confirm('Recommencer la routine depuis le début ? La progression en cours sera perdue.'))return;reset()}
+$('rst').addEventListener('click',again);$('rst2').addEventListener('click',again);
+function stats(){var w=res.filter(function(x){return x==='W'}).length,l=res.length-w,s=0;for(var i=res.length-1;i>=0&&res[i]==='L';i--)s++;
+$('n1').textContent=res.length;$('n2').textContent=w;$('n3').textContent=l;$('n4').textContent=s;$('tilt').hidden=s<3}
+$('win').addEventListener('click',function(){res.push('W');stats()});
+$('los').addEventListener('click',function(){res.push('L');stats()});
+$('und').addEventListener('click',function(){res.pop();stats()});
+$('end').addEventListener('click',function(){stop();var w=res.filter(function(x){return x==='W'}).length;
+R.hist.unshift({d:today(),a:R.s1,b:R.s2,m:Math.round(up/60),g:res.length,w:w});R.hist=R.hist.slice(0,30);save();done=true;idx=3;$('go').textContent='Nouvelle routine';document.title='Routine terminée';render();hist()});
+function setv(id,k,max){$(id).value=R[k];$(id).addEventListener('change',function(){var v=parseInt(this.value,10);if(isNaN(v)||v<1)v=1;if(v>max)v=max;R[k]=v;this.value=v;save();if(!run&&!done&&idx<2)rem=dur(idx);render()})}
+setv('s1','s1',120);setv('s2','s2',180);
+function hist(){var el=$('hist');el.textContent='';if(!R.hist.length){var e=document.createElement('span');e.className='mu';e.textContent='Aucune routine terminée.';el.appendChild(e);return}
+R.hist.slice(0,7).forEach(function(x){var d=document.createElement('div');d.textContent=x.d+' : solo build '+x.a+' min, 1v1 '+x.b+' min, ranked '+x.m+' min ('+x.g+' parties, '+x.w+' victoires)';el.appendChild(d)})}
+$('clr').addEventListener('click',function(){if(this.dataset.s==='1'){R.hist=[];save();hist();this.textContent='Effacer l’historique';this.dataset.s='0'}else{this.dataset.s='1';this.textContent='Confirmer l’effacement'}});
+reset();hist();
 </script>
 </body>
 </html>
